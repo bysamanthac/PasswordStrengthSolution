@@ -1,5 +1,6 @@
 using Xunit;
 using PasswordStrengthLib;
+using System;
 
 namespace PasswordStrengthTests
 {
@@ -63,6 +64,22 @@ namespace PasswordStrengthTests
         public void StrongPassword_ReturnsStrong()
         {
             Assert.Equal("STRONG", PasswordChecker.CheckStrength("Ab1@"));
+        }
+
+        [Fact]
+        public void GenerateV4_ReturnsValidUuid()
+        {
+            var uuid = UuidGenerator.GenerateV4();
+            // Check format: 8-4-4-4-12 hex digits
+            Assert.Matches(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", uuid);
+        }
+
+        [Fact]
+        public void GenerateV4_ReturnsUniqueUuids()
+        {
+            var uuid1 = UuidGenerator.GenerateV4();
+            var uuid2 = UuidGenerator.GenerateV4();
+            Assert.NotEqual(uuid1, uuid2);
         }
     }
 }
